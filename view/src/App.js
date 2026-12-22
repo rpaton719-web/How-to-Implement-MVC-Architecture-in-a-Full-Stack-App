@@ -17,7 +17,10 @@ function App() {
   const [selectDate, setSelectDate] = useState(new Date());
   useEffect(() => {
     // update view from model w/ controller
-    fetchExpenses().then((res) => setExpenses(res));
+    fetchExpenses().then((res) => {
+      console.log(res, Array.isArray(res));
+      setExpenses(res);
+    });
   }, []);
 
   return (
@@ -85,7 +88,8 @@ function App() {
           expenses={expenses}
           refreshExpenses={async () => {
             // update view from model w/ controller
-            const res = fetchExpenses(selectDate.getTime());
+            const res = await fetchExpenses(selectDate.getTime());
+            console.log(res, Array.isArray(res));
             setExpenses(res)
           }}
           _id={id}
