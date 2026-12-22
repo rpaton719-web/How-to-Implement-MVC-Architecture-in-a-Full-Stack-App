@@ -4,7 +4,7 @@ const express = require('express');
 const router = express.Router();
 
 // require the middlewares and callback functions from the controller directory
-const { create, expenseById, read } = require('../controllers');
+const { create, expenseById, read, update } = require('../controllers');
 
 // Create POST route to create an expense
 router.post('/expense/create', create);
@@ -13,6 +13,7 @@ router.post('/expense/create', create);
 router.get('/expense/:id', expenseById, read);
 
 // Create PUT route to update an expense
+router.put('/expense/:id', expenseById, update);
 
 // Create DELETE route to remove an expense
 
